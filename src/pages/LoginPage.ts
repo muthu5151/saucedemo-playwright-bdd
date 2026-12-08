@@ -1,4 +1,4 @@
-import { Page } from '@playwright/test';
+import { Page, Locator } from '@playwright/test';
 import { BasePage } from './BasePage';
 import { config } from '../config/env';
 
@@ -23,5 +23,21 @@ export class LoginPage extends BasePage {
 
   loginButton() {
     return this.byTestId('login-button');
+  }
+
+  usernameInput(): Locator {
+    return this.byTestId('username');
+  }
+
+  passwordInput(): Locator {
+    return this.byTestId('password');
+  }
+
+  errorMessage(): Locator {
+    return this.byTestId('error');
+  }
+
+  async dismissError(): Promise<void> {
+    await this.byTestId('error-button').click();
   }
 }
