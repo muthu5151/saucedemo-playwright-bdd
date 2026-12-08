@@ -1,0 +1,24 @@
+{
+  "name": "saucedemo-playwright-bdd",
+  "version": "1.0.0",
+  "description": "Playwright + TypeScript + Cucumber (BDD) framework for https://www.saucedemo.com",
+  "scripts": {
+    "install:browsers": "playwright install",
+    "test": "cucumber-js",
+    "test:smoke": "cucumber-js --tags @smoke",
+    "test:e2e": "cucumber-js --tags @e2e",
+    "test:headed": "cross-env HEADLESS=false cucumber-js",
+    "report": "ts-node src/utils/generateReport.ts",
+    "test:report": "ts-node src/utils/runAndReport.ts"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.0.0",
+    "@playwright/test": "^1.48.0",
+    "@types/node": "^20.14.0",
+    "cross-env": "^7.0.3",
+    "dotenv": "^16.4.5",
+    "multiple-cucumber-html-reporter": "^3.6.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.0"
+  }
+}
